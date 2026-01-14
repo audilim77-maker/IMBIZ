@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026년 소상공인 정책자금 - 내 상황에 맞는 자금 찾기</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f8f9fa;
+        }
+        
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            line-height: 1.4;
+        }
+        
+        .hero-points {
+            background: rgba(255,255,255,0.1);
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+            backdrop-filter: blur(10px);
+        }
+        
+        .hero-points p {
+            font-size: 16px;
+            margin: 8px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .hero-points p::before {
+            content: "✓";
+            margin-right: 8px;
+            font-weight: bold;
+        }
+        
+        .cta-btn {
+            display: inline-block;
+            background: #ffd700;
+            color: #333;
+            padding: 16px 32px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 16px;
+            margin-top: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: transform 0.2s;
+        }
+        
+        .cta-btn:active {
+            transform: scale(0.95);
+        }
+        
+        .section {
+            background: white;
+            margin: 20px;
+            padding: 30px 20px;
+            border-radius: 16px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        .section h2 {
+            font-size: 20px;
+            color: #667eea;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        
+        .category-box {
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            padding: 16px;
+            margin: 16px 0;
+            border-radius: 8px;
+        }
+        
+        .category-box h3 {
+            font-size: 16px;
+            color: #333;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        
+        .category-box p {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.5;
+        }
+        
+        .fund-card {
+            background: white;
+            border: 1px solid #e9ecef;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 16px 0;
+        }
+        
+        .fund-card h3 {
+            font-size: 18px;
+            color: #333;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .fund-card h3::before {
+            content: "✅";
+            margin-right: 8px;
+        }
+        
+        .fund-info {
+            margin: 12px 0;
+        }
+        
+        .fund-info dt {
+            font-weight: 600;
+            color: #667eea;
+            font-size: 14px;
+            margin-top: 8px;
+        }
+        
+        .fund-info dd {
+            color: #666;
+            font-size: 14px;
+            margin-left: 0;
+            margin-bottom: 4px;
+        }
+        
+        .highlight-box {
+            background: linear-gradient(135deg, #fff5e6 0%, #ffe6f0 100%);
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: center;
+        }
+        
+        .highlight-box p {
+            font-size: 15px;
+            line-height: 1.6;
+            color: #333;
+            font-weight: 500;
+        }
+        
+        .point-list {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 16px 0;
+        }
+        
+        .point-list li {
+            font-size: 15px;
+            color: #333;
+            margin: 12px 0;
+            padding-left: 8px;
+            list-style: none;
+        }
+        
+        .point-list li::before {
+            content: "✔️";
+            margin-right: 8px;
+        }
+        
+        .final-cta {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            margin-top: 20px;
+        }
+        
+        .final-cta h2 {
+            font-size: 20px;
+            margin-bottom: 16px;
+            line-height: 1.4;
+            color: white;
+        }
+        
+        .final-cta p {
+            font-size: 15px;
+            margin-bottom: 24px;
+            opacity: 0.9;
+        }
+        
+        .quote {
+            background: rgba(255,255,255,0.1);
+            border-left: 3px solid #ffd700;
+            padding: 12px 16px;
+            margin: 12px 0;
+            border-radius: 4px;
+            font-size: 14px;
+            font-style: italic;
+        }
+        
+        .badge {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <div class="hero">
+        <h1>2026년 소상공인 정책자금<br>지금 상황에 맞게<br>받을 수 있는 자금부터 확인하세요</h1>
+        
+        <div class="hero-points">
+            <p>매출이 줄어도</p>
+            <p>신용점수가 낮아도</p>
+            <p>기존 대출이 있어도</p>
+        </div>
+        
+        <p style="font-size: 16px; margin: 16px 0; font-weight: 600;">👉 자금은 '조건별'로 나뉘어 있습니다</p>
+        
+        <a href="#" class="cta-btn">내가 해당되는 자금 바로 확인 ▶</a>
+    </div>
+
+    <!-- 전체 구조 -->
+    <div class="section">
+        <h2>정책자금, 크게 보면 3가지입니다</h2>
+        
+        <div class="category-box">
+            <h3>1️⃣ 일반 소상공인 자금</h3>
+            <p>기본 운영자금이 필요한 분들</p>
+        </div>
+        
+        <div class="category-box">
+            <h3>2️⃣ 위기·취약 소상공인 전용</h3>
+            <p>매출 감소, 신용취약, 고금리 부담</p>
+        </div>
+        
+        <div class="category-box">
+            <h3>3️⃣ 성장 단계 자금</h3>
+            <p>제조업, 혁신, 청년고용 사업장</p>
+        </div>
+        
+        <div class="highlight-box">
+            <p><strong>지금 내 사업이 어디에 해당하는지가<br>가장 중요합니다</strong></p>
+        </div>
+    </div>
+
+    <!-- 일반 자금 -->
+    <div class="section">
+        <h2>일반 소상공인 대상 자금</h2>
+        
+        <div class="fund-card">
+            <h3>일반경영안정자금</h3>
+            <dl class="fund-info">
+                <dt>대상</dt>
+                <dd>업력 무관 소상공인</dd>
+                <dt>한도</dt>
+                <dd>최대 7천만 원</dd>
+                <dt>용도</dt>
+                <dd>임대료, 인건비, 재료비 등</dd>
+            </dl>
+            <div class="quote">
+                특별한 조건은 없지만<br>운영자금이 필요한 분들
+            </div>
+        </div>
+    </div>
+
+    <!-- 위기 취약 자금 -->
+    <div class="section">
+        <span class="badge">가장 상담 많은 구간</span>
+        <h2>위기·취약 소상공인 전용 자금</h2>
+        
+        <div class="fund-card">
+            <h3>일시적 경영애로 자금</h3>
+            <dl class="fund-info">
+                <dt>대상</dt>
+                <dd>최근 매출 15% 이상 감소</dd>
+                <dt>한도</dt>
+                <dd>최대 7천만 원</dd>
+            </dl>
+            <div class="quote">
+                작년보다 매출이 확실히 줄었다면<br>가장 먼저 확인해야 할 자금
+            </div>
+        </div>
+        
+        <div class="fund-card">
+            <h3>신용취약 소상공인 자금</h3>
+            <dl class="fund-info">
+                <dt>대상</dt>
+                <dd>중·저신용 소상공인<br>(NICE 기준 839점 이하)</dd>
+                <dt>한도</dt>
+                <dd>최대 3천만 원</dd>
+            </dl>
+            <div class="quote">
+                신용점수 때문에 정책자금은<br>안 될 거라 생각했다면
+            </div>
+        </div>
+        
+        <div class="fund-card">
+            <h3>대환대출</h3>
+            <dl class="fund-info">
+                <dt>대상</dt>
+                <dd>7% 이상 고금리 대출 보유자</dd>
+                <dt>한도</dt>
+                <dd>최대 5천만 원</dd>
+                <dt>금리</dt>
+                <dd>연 4.5% 고정금리</dd>
+            </dl>
+            <div class="quote">
+                이자 내느라 숨 막히는 분들
+            </div>
+        </div>
+        
+        <div class="fund-card">
+            <h3>재도전특별자금</h3>
+            <dl class="fund-info">
+                <dt>대상</dt>
+                <dd>재창업 준비·초기<br>채무조정 성실 상환자</dd>
+                <dt>한도</dt>
+                <dd>최대 2억 원</dd>
+            </dl>
+            <div class="quote">
+                다시 해보려는 사람에게<br>정책은 생각보다 관대합니다
+            </div>
+        </div>
+    </div>
+
+    <!-- 특정 대상 -->
+    <div class="section">
+        <h2>특정 대상 전용 자금</h2>
+        
+        <div class="fund-card">
+            <h3>장애인기업 지원자금</h3>
+            <dl class="fund-info">
+                <dt>한도</dt>
+                <dd>최대 1억 원</dd>
+                <dt>금리</dt>
+                <dd>연 2.0% 고정</dd>
+            </dl>
+        </div>
+        
+        <div class="fund-card">
+            <h3>청년고용연계자금</h3>
+            <dl class="fund-info">
+                <dt>대상</dt>
+                <dd>만 39세 이하 청년 대표<br>또는 청년 근로자 고용</dd>
+                <dt>한도</dt>
+                <dd>최대 7천만 원</dd>
+            </dl>
+            <div class="quote">
+                청년이 대표거나 청년을 고용하고 있다면<br>반드시 확인
+            </div>
+        </div>
+    </div>
+
+    <!-- 성장 단계 -->
+    <div class="section">
+        <h2>성장 단계 소상공인 자금</h2>
+        
+        <div class="fund-card">
+            <h3>소공인특화자금</h3>
+            <dl class="fund-info">
+                <dt>대상</dt>
+                <dd>제조업 소공인</dd>
+                <dt>한도</dt>
+                <dd>운전자금 최대 2억<br>시설자금 최대 10억</dd>
+            </dl>
+        </div>
+        
+        <div class="fund-card">
+            <h3>혁신성장촉진자금</h3>
+            <dl class="fund-info">
+                <dt>대상</dt>
+                <dd>매출 성장 / 스마트기술 도입<br>수출·온라인 성장 기업</dd>
+            </dl>
+        </div>
+    </div>
+
+    <!-- 핵심 포인트 -->
+    <div class="section">
+        <h2>문제는 "자금이 없어서"가 아닙니다</h2>
+        
+        <div class="highlight-box">
+            <p style="margin-bottom: 12px;">같은 사업자, 비슷한 매출, 비슷한 신용점수</p>
+            <p style="font-size: 16px; color: #667eea; font-weight: 700;">
+                👉 어떤 자금으로 접근했느냐에 따라<br>결과는 완전히 달라집니다
+            </p>
+        </div>
+    </div>
+
+    <!-- 상담 필요성 -->
+    <div class="section">
+        <h2>그래서 상담이 필요합니다</h2>
+        
+        <ul class="point-list">
+            <li>내 상황에 맞는 자금 선별</li>
+            <li>직접대출 / 대리대출 구분</li>
+            <li>불필요한 신청으로 신용도 낭비 방지</li>
+            <li>승인 가능성 중심 전략 정리</li>
+        </ul>
+        
+        <div class="highlight-box">
+            <p style="font-weight: 700; color: #667eea;">안 되는 자금은 처음부터 제외합니다</p>
+        </div>
+    </div>
+
+    <!-- Final CTA -->
+    <div class="final-cta">
+        <h2>2026년 정책자금,<br>알아보는 사람보다<br>정리한 사람이 받습니다</h2>
+        <p>지금 내 상황에 맞는 자금<br>정확히 확인해보세요</p>
+        <a href="#" class="cta-btn">2026년 정책자금 상담 신청하기 ▶</a>
+    </div>
+
+</body>
+</html>
